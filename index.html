@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error de Seguridad</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #ff0000;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #ff0000;
+        }
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        .blink {
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        .terminal {
+            background-color: #111;
+            color: #0f0;
+            padding: 20px;
+            border-radius: 5px;
+            width: 80%;
+            max-width: 600px;
+            margin: 20px auto;
+            text-align: left;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="blink">¡ALERTA DE SEGURIDAD!</h1>
+    <p>Tu dispositivo ha sido comprometido.</p>
+    
+    <div class="terminal">
+        <p>> Inyectando malware...</p>
+        <p>> Accediendo a datos personales...</p>
+        <p>> Descargando información confidencial...</p>
+        <p>> Conexión establecida con servidor remoto.</p>
+    </div>
+
+    <p>Este es un simulacro. No se ha producido ningún ataque real.</p>
+
+    <script>
+        // Sonido de alerta (opcional)
+        setTimeout(() => {
+            alert("¡HAS SIDO HACKEADO!\nEste es un ejercicio de concientización sobre phishing.");
+        }, 2000);
+
+        // Efecto de terminal "hackeando"
+        const terminalLines = [
+            "> Iniciando explotación de vulnerabilidades...",
+            "> Bypasseando firewall...",
+            "> Credenciales robadas: 3",
+            "> Ransomware desplegado.",
+            "> ¡PÁGATE 0.5 BTC PARA RECUPERAR TUS DATOS! (Es broma 😉)"
+        ];
+
+        const terminal = document.querySelector('.terminal');
+        let i = 0;
+        const interval = setInterval(() => {
+            if (i < terminalLines.length) {
+                const line = document.createElement('p');
+                line.textContent = terminalLines[i];
+                terminal.appendChild(line);
+                i++;
+            } else {
+                clearInterval(interval);
+            }
+        }, 1500);
+    </script>
+</body>
+</html>
